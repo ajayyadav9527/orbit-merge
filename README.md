@@ -1,4 +1,7 @@
 # Orbit Merge
+
+[Choose a free Telegram game and challenge a friend](https://ajayyadav9527.github.io/football-quiz-tma/games.html)
+
 Run with Node 24+: `npm run build`, then `npm start`. Open http://127.0.0.1:4173. For the browser and payment tests, run `npm ci`, `npx playwright install chromium`, and `npm test`.
 
 Production runs a Cloudflare Worker with managed D1 storage on the existing Sites host. `worker/index.mjs` is the production API; `npm run build` embeds the game assets into `dist/server/index.js`. `.openai/hosting.json` declares the existing project and D1 binding. The Node server is an optional local preview/fallback, not the production payment server.
