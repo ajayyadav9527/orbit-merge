@@ -57,6 +57,27 @@ async function body(req){const text=await req.text();if(text.length>24000)throw 
 function configured(env){return !!(env.DB&&env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_WEBHOOK_SECRET&&/^https:\/\//.test(env.PUBLIC_ORIGIN||'')&&/^\d+$/.test(env.OWNER_CHAT_ID||''));}
 const requests=new Map();function throttle(user){const now=Date.now(),old=requests.get(user)||{at:now,n:0};if(now-old.at>60000){old.at=now;old.n=0;}if(++old.n>30)throw new Error('Too many requests. Wait a minute.');requests.set(user,old);if(requests.size>5000)for(const [k,v] of requests)if(now-v.at>60000)requests.delete(k);}
 export function makeWorker(assets){return {async fetch(req,env){const url=new URL(req.url),ready=configured(env),live=ready&&env.PAYMENTS_ENABLED==='true';try{
+// Aggregate voluntary preview interactions by UTC day. Store no visitor identifiers.
+ if (url.pathname === '/api/challenge-event') {
+   const { searchParams } = url;
+   const game = searchParams.get('game');
+   const campaign = searchParams.get('campaign');
+   const event = searchParams.get('event');
+   const hosts = {
+     football: 'https://apex-football-quiz-ajay.driednacre128.chatgpt.site',
+     orbit: 'https://orbit-merge-ajay.driednacre128.chatgpt.site',
+     serpent: 'https://apex-serpent-royale-ajay.driednacre128.chatgpt.site'
+   };
+   if (req.method !== 'POST') return json({error:'Method not allowed'},405);
+   if (!Object.hasOwn(hosts, game) || !['answer','telegram','share'].includes(event)
+       || !['direct','community','channel','friend'].includes(campaign)) return json({error:'Invalid event'},400);
+   const origin = req.headers.get('origin');
+   if (origin !== 'https://ajayyadav9527.github.io' && origin !== hosts[game]) return json({error:'Forbidden'},403);
+   await env.DB.prepare(`INSERT INTO challenge_counts(day,game,campaign,event,total)
+     VALUES(date('now'),?,?,?,1) ON CONFLICT(day,game,campaign,event) DO UPDATE SET total=total+1`)
+     .bind(game,campaign,event).run();
+   return new Response(null,{status:204});
+ }
  const monetag=env.ADS_ENABLED==='true'&&env.AD_PROVIDER==='monetag'&&/^\d+$/.test(env.MONETAG_ZONE||'')&&/^https:\/\//.test(env.MONETAG_SDK_URL||'') ? {zone:env.MONETAG_ZONE,scriptUrl:env.MONETAG_SDK_URL} : null;
  if(req.method==='GET'&&url.pathname==='/api/config')return json({payments:live,botUsername:'OrbitMergeAjayBot',monetag,ads:env.AD_PROVIDER!=='monetag'&&env.ADS_ENABLED==='true'&&/^\d+$/.test(env.ADSGRAM_BLOCK_ID||''),adsBlockId:env.ADS_ENABLED==='true'?env.ADSGRAM_BLOCK_ID:null});
  if(req.method==='GET'&&url.pathname==='/health')return json({ok:true,storage:!!env.DB,paymentsConfigured:ready,paymentsEnabled:live});

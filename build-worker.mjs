@@ -3,6 +3,7 @@ await mkdir('dist',{recursive:true});
 const types={
  'index.html':'text/html; charset=utf-8',
  'challenge.html':'text/html; charset=utf-8',
+ 'challenge.js':'text/javascript; charset=utf-8',
  'challenge.css':'text/css; charset=utf-8',
  'style.css':'text/css; charset=utf-8',
  'app.js':'text/javascript; charset=utf-8',
