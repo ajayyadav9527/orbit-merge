@@ -329,3 +329,8 @@ dialog{margin-top:calc(36px + env(safe-area-inset-top, 0px));max-height:calc(100
 .stars-shop h3,.stars-shop p{margin:0}
 .telegram-shop-link:not([hidden]){display:block;text-align:center;text-decoration:none;min-height:44px}
 .stars-shop .product{margin:0}
+
+.game-directory-link { margin: -12px 0 8px; }
+.game-directory-link a { display: block; padding: 9px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); color: var(--blue); text-align: center; text-decoration: none; font-size: 13px; font-weight: 700; }
+.game-directory-link a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.game-directory-link a:hover { filter: brightness(.97); }
