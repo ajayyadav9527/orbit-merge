@@ -97,6 +97,7 @@ $('#sound').addEventListener('click',()=>{
 const pagesOrigin='https://ajayyadav9527.github.io';
 const pagesUrl=new URL('/orbit-merge/',pagesOrigin);
 const isGitHubPages=location.origin===pagesOrigin&&location.pathname.startsWith(pagesUrl.pathname);
+const isStaticPreview=isGitHubPages||location.hostname.endsWith('.chatgpt.site');
 const defaultConfig = {
  payments: false,
  monetag: isGitHubPages ? {
@@ -479,7 +480,7 @@ async function api(path,body){
 }
 
 function updateCommerceUI(){
- if(isGitHubPages){
+ if(isStaticPreview){
   $('#stars-shop-title').closest('section').hidden=true;
   $('#pages-booster-note').hidden=false;
   return;
@@ -1267,7 +1268,7 @@ setupEventDelegation();
 applyStartParams();
 render();
 
-if(!isGitHubPages){
+if(!isStaticPreview){
  try{
   const r=await fetch(new URL('./api/config',import.meta.url),{signal:AbortSignal.timeout(5000)});
   if(r.ok){
