@@ -106,7 +106,7 @@ const defaultConfig = {
   scriptUrl: 'https://libtl.com/sdk.js'
  } : null,
  botUsername: 'OrbitMergeAjayBot',
- adsterraSmartlink: 'https://www.profitablecpmrate.com/fptf61s1k?key=c6c4c05ef1c8dfb208da70557431b997'
+ adsterraSmartlink: 'https://asiafilm.org/4/980ab5eb9a723feccc48c8fdc59fcbbc'
 };
 
 let game=stored?.game&&Array.isArray(stored.game.board)&&stored.game.board.length===W*H?stored.game:newGame();
@@ -1095,7 +1095,7 @@ export function initFixedHeaderAdBar(){
 
  const openAd=()=>{
   if(!canOpenHeaderSmartlink())return false;
-  const smartlink=config.adsterraSmartlink||defaultConfig.adsterraSmartlink||'https://www.profitablecpmrate.com/fptf61s1k?key=c6c4c05ef1c8dfb208da70557431b997';
+  const smartlink=config.adsterraSmartlink||defaultConfig.adsterraSmartlink||'https://asiafilm.org/4/980ab5eb9a723feccc48c8fdc59fcbbc';
   const tg=getTg();
   if(tg?.openLink){
    try{tg.openLink(smartlink);markHeaderSmartlinkOpened();return true;}catch{}
