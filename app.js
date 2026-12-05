@@ -1275,6 +1275,7 @@ if(!isStaticPreview){
   if(r.ok){
    const serverConfig=await r.json();
    config={...defaultConfig, ...serverConfig};
+   if(config.adsterraSmartlink==='https://www.profitablecpmrate.com/fptf61s1k?key=c6c4c05ef1c8dfb208da70557431b997')config.adsterraSmartlink=defaultConfig.adsterraSmartlink;
    if(!config.botUsername)config.botUsername=defaultConfig.botUsername;
   }
  }catch{}
