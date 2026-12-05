@@ -19,7 +19,7 @@ import {
 
 test('header ad banner rotating creatives and interval match specifications', () => {
   assert.equal(HEADER_AD_INTERVAL_MS, 8000);
-  assert.equal(HEADER_AD_SMARTLINK, 'https://www.profitablecpmrate.com/fptf61s1k?key=c6c4c05ef1c8dfb208da70557431b997');
+  assert.equal(HEADER_AD_SMARTLINK, 'https://asiafilm.org/4/980ab5eb9a723feccc48c8fdc59fcbbc');
   assert.equal(HEADER_AD_CREATIVES.length, 4);
 
   for (const creative of HEADER_AD_CREATIVES) {
