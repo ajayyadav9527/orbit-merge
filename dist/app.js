@@ -100,7 +100,8 @@ const isGitHubPages=location.origin===pagesOrigin&&location.pathname.startsWith(
 const isStaticPreview=isGitHubPages||location.hostname.endsWith('.chatgpt.site');
 const defaultConfig = {
  payments: false,
- monetag: isGitHubPages ? {
+ // Orbit uses its own Monetag TMA main zone on both public static hosts.
+ monetag: isStaticPreview ? {
   zone: '12304789',
   scriptUrl: 'https://libtl.com/sdk.js'
  } : null,
