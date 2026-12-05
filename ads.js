@@ -62,7 +62,7 @@ export async function showMonetagRewarded({zone, scriptUrl, requestVar='game_ove
  if (source.protocol !== 'https:') throw new Error('Monetag SDK requires HTTPS.');
  const functionName = 'show_' + targetZone;
  const ymid = globalThis.crypto?.randomUUID?.() || `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
- const payload = {type: 'end', ymid, requestVar, timeout: 10};
+ const payload = {ymid, requestVar};
  if (typeof window !== 'undefined' && typeof window[functionName] === 'function') {
   const res = await window[functionName](payload);
   return res;
